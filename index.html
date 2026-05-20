@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conchu. - Point of Sales System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --conchu-bg: #EFE9D9;       /* Warm cream signature background */
+            --conchu-dark: #1E110A;     /* Deep espresso brown text and lines */
+            --conchu-accent: #C59A4A;   /* Elegant gold accent from landing page */
+            --conchu-card-bg: #F7F4EB;  /* Light inner container cream tint */
+            
+            /* Dark themed variables for the product boxes */
+            --card-dark-bg: #1E110A;    /* Dark brown background for the product boxes */
+            --btn-creme-bg: #EFE9D9;    /* Cream background for the order button */
+        }
+
+        body {
+            background-color: var(--conchu-bg);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: var(--conchu-dark);
+            padding: 25px;
+        }
+
+        h2, h3, h4, .brand-title {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            color: var(--conchu-dark);
+        }
+
+        /* Container layouts maintaining strict alignment with reference walkthroughs */
+        .menu-container, .order-container {
+            background-color: var(--conchu-card-bg);
+            border: 1px solid rgba(30, 17, 10, 0.12);
+            border-radius: 6px;
+            padding: 24px;
+            box-shadow: 0 4px 20px rgba(30, 17, 10, 0.04);
+        }
+
+        .menu-scroll-area {
+            max-height: 68vh;
+            overflow-y: auto;
+            padding-right: 8px;
+        }
+
+        /* Menu Display Cards - Dark Brown Theme */
+        .menu-card {
+            background-color: var(--card-dark-bg);
+            border: 1px solid rgba(239, 233, 217, 0.15);
+            border-radius: 4px;
+            transition: transform 0.2s ease, border-color 0.2s;
+        }
+        
+        .menu-card:hover {
+            border-color: var(--conchu-accent);
+            transform: translateY(-2px);
+        }
+
+        /* White text adjustments for dark brown cards */
+        .menu-card h4, 
+        .menu-card label,
+        .menu-card .text-muted {
+            color: #ffffff !important;
+        }
+
+        /* Styled placeholder/frame for image links */
+        .menu-item-image {
+            width: 100%;
+            height: 140px;
+            object-fit: cover;
+            border-top-left-radius: 3px;
+            border-top-right-radius: 3px;
+            background-color: #2C1A11;
+        }
+
+        /* Category Separator Lines */
+        .category-header {
+            border-bottom: 1px solid var(--conchu-accent);
+            color: var(--conchu-dark);
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            margin-top: 25px;
+            margin-bottom: 15px;
+            padding-bottom: 5px;
+            font-size: 1.25rem;
+        }
+
+        /* Cart Tracking Workspace Panel on the Right Column */
+        .order-list {
+            min-height: 320px;
+            max-height: 420px;
+            overflow-y: auto;
+            border-bottom: 1px dashed rgba(30, 17, 10, 0.2);
+            margin-bottom: 20px;
+        }
+
+        .ordered-item-card {
+            background-color: #ffffff;
+            border: 1px solid rgba(30, 17, 10, 0.08);
+            border-left: 4px solid var(--conchu-accent);
+            border-radius: 4px;
+            padding: 12px;
+            margin-bottom: 10px;
+        }
+
+        /* Dynamic Form Formats */
+        .form-control, .form-select {
+            border: 1px solid rgba(30, 17, 10, 0.2);
+            border-radius: 4px;
+            background-color: #ffffff;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: var(--conchu-accent);
+            box-shadow: 0 0 0 0.25rem rgba(197, 154, 74, 0.15);
+        }
+
+        /* Add To Order Button - Cream layout themed with dark text */
+        .btn-add-order {
+            background-color: var(--btn-creme-bg); 
+            color: var(--conchu-dark);
+            border: 1px solid var(--conchu-dark);
+            font-weight: 600;
+            border-radius: 4px;
+            transition: background-color 0.2s, color 0.2s;
+        }
+
+        .btn-add-order:hover {
+            background-color: var(--conchu-dark);
+            color: var(--btn-creme-bg);
+            border-color: var(--btn-creme-bg);
+        }
+
+        /* Main Payment Button color styles retained from guidelines */
+        .btn-pay {
+            background-color: #157A4C; 
+            color: #ffffff;
+            border: none;
+            font-weight: 700;
+            border-radius: 4px;
+        }
+
+        .btn-pay:hover {
+            background-color: #0E5433;
+        }
+
+        .search-box {
+            max-width: 250px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container-fluid mb-4">
+        <div class="d-flex justify-content-between align-items-center border-bottom pb-3">
+            <h1 class="brand-title m-0 fs-2">Conchu<span style="color: var(--conchu-accent);">.</span></h1>
+            <span class="text-uppercase tracking-wider small text-muted" style="letter-spacing: 2px;">POS Terminal Workspace</span>
+        </div>
+    </div>
+
+    <div class="container-fluid">
+        <div class="row g-4">
+            
+            <div class="col-lg-8">
+                <div class="menu-container">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <h2 class="m-0 fs-3">Menu</h2>
+                        <input type="text" id="menu-search" class="form-control search-box form-control-sm" placeholder="Search menu items...">
+                    </div>
+                    
+                    <div class="menu-scroll-area" id="menu-board-wrapper">
+                        </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="order-container d-flex flex-column justify-content-between">
+                    <div>
+                        <h2 class="mb-3 fs-3">Ordered Items</h2>
+                        <div id="ordered-items-list" class="order-list">
+                            </div>
+                    </div>
+                    
+                    <div class="pt-2">
+                        <h2 class="mb-3 fs-3" id="total-display">Total:</h2>
+                        <div class="mb-3">
+                            <input type="number" id="payment-amount" class="form-control form-control-lg" placeholder="Enter the amount here">
+                        </div>
+                        <button id="pay-btn" class="btn btn-pay w-100 py-3 text-uppercase">Pay!</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
